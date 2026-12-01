@@ -25,7 +25,7 @@ p>em:only-child{display:block;text-align:center;color:var(--sub);font-size:.9rem
 <main>
 <nav><a href="../../">wavullet</a><a href="../">ExCluster</a><a href="../guide/">English</a><a href="../privacy-ko/">개인정보처리방침</a></nav>
 <h1>ExCluster 사용 설명서</h1>
-<p>스마트폰을 클래식 자동차 계기판처럼 쓰는 앱입니다. 이 설명서는 버전 1.30 기준입니다. 설정 화면의 글자와 같은 이름으로 적었으니 화면을 보면서 찾아 보세요.</p>
+<p>스마트폰을 클래식 자동차 계기판처럼 쓰는 앱입니다. 이 설명서는 버전 1.31 기준입니다. 설정 화면의 글자와 같은 이름으로 적었으니 화면을 보면서 찾아 보세요.</p>
 <blockquote>
 <p><strong>안전 먼저.</strong> 폰은 시야나 에어백을 가리지 않는 곳에, 급제동이나 요철에도 떨어지지 않게 단단히 고정하세요. 운전 중에는 조작하지 말고, 설정은 정차 중에 바꾸세요. 이 앱은 참고용 표시이며 차량 계기판을 대체하지 않습니다. 거치와 사용은 해당 지역 법규를 따라야 하며 책임은 운전자에게 있습니다.</p>
 </blockquote>
@@ -97,7 +97,7 @@ p>em:only-child{display:block;text-align:center;color:var(--sub);font-size:.9rem
 </tr>
 <tr>
 <td>HUD 모드 (앞유리 반사)</td>
-<td>폰을 대시보드에 눕혀 앞유리에 비춰 보도록 화면을 위아래로 뒤집습니다. 헥스는 HUD에서 검은 바탕에 가는 윤곽선과 흰 글씨만 그립니다</td>
+<td>폰을 대시보드에 눕혀 앞유리에 비춰 보도록 화면을 위아래로 뒤집습니다. HUD에서는 모든 테마를 검은 바탕에 흰색과 밝은 청록 한 가지로만 그립니다. 레트로는 바늘과 레드존, 그 숫자가 청록이고, 모던은 속도 숫자를 흰색으로 두고 속도 바만 청록으로 채우며, 헥스는 단색 청록 게이지와 윤곽선 없는 흰 속도 숫자, 작은 게이지 셋을 하나로 두른 윤곽선만 그립니다. HUD에는 빨강 같은 경고 색이 없고, 일반 화면은 색이 그대로입니다</td>
 </tr>
 <tr>
 <td>소리</td>
@@ -123,7 +123,7 @@ p>em:only-child{display:block;text-align:center;color:var(--sub);font-size:.9rem
 </table></div>
 <h2>4. 상세 설정</h2>
 <p><strong>쉬운 설정의 "상세 설정 열기"</strong>로 들어갑니다. 위쪽 검색 칸에서 항목 이름이나 설명으로 찾을 수 있습니다.</p>
-<h3>화면</h3>
+<h3>표시·단위</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -132,6 +132,10 @@ p>em:only-child{display:block;text-align:center;color:var(--sub);font-size:.9rem
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>날씨</td>
+<td>기본은 켜짐입니다. 인터넷과 대략적인 위치를 사용합니다. 네 가지 예보 모델의 강수량으로 비·눈을 판단합니다. 예보라서 실제와 다를 수 있습니다. 끄면 날씨 요청을 보내지 않습니다(반올림한 위치는 켜 둔 동안에만 Open-Meteo로 갑니다). 그러면 온도는 "--", 날씨 아이콘은 흐리게 보이고 밤은 18시~7시로 판단합니다</td>
+</tr>
 <tr>
 <td>화면 위치·크기</td>
 <td><strong>조정하기</strong>로 갑니다(아래 6번)</td>
@@ -189,7 +193,7 @@ p>em:only-child{display:block;text-align:center;color:var(--sub);font-size:.9rem
 </tr>
 <tr>
 <td>GPS 끊기면 속도 숫자 표시</td>
-<td>터널에서 숫자가 센서 추정값임을 알려 줍니다. <strong>글리치</strong>(기본): 크게 흔들리고 색이 번지며, 10초 넘게 끊기면 조금 더 강해집니다(숫자는 그대로 보입니다). <strong>깜박임</strong>: 숫자와 "- -"가 1초에 한 번 번갈아 나옵니다. 끌 수도 있습니다</td>
+<td>터널에서 숫자가 센서 추정값임을 알려 줍니다. <strong>글리치</strong>(기본): 크게 흔들리고 색이 번집니다. <strong>깜박임</strong>: 숫자와 "- -"가 1초에 한 번 번갈아 나옵니다. 끌 수도 있습니다(효과 없음). 7초 넘게 끊기면 끄기를 포함해 모든 설정에서 GPS가 돌아올 때까지 "- -"로 고정됩니다(추정값이 더는 충분히 정확하지 않아서)</td>
 </tr>
 </tbody>
 </table></div>
@@ -316,7 +320,7 @@ p>em:only-child{display:block;text-align:center;color:var(--sub);font-size:.9rem
 </tr>
 <tr>
 <td>백그라운드 실행</td>
-<td>앱이 화면에서 벗어나면 GPS와 센서를 멈추고 돌아오면 다시 시작합니다</td>
+<td>앱이 화면에서 벗어나면(전화, 다른 앱) GPS와 센서를 멈추고 돌아오면 다시 시작합니다. 3초 넘게 벗어났다 돌아오면 첫 GPS가 잡힐 때까지(보통 1초 안) 속도가 "- -"로 나옵니다</td>
 </tr>
 </tbody>
 </table></div>
@@ -348,10 +352,6 @@ p>em:only-child{display:block;text-align:center;color:var(--sub);font-size:.9rem
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>날씨</td>
-<td>기본은 켜짐입니다. 네 가지 예보 모델의 강수량으로 비·눈을 판단합니다. 예보라서 실제와 다를 수 있습니다. 끄면 날씨 요청을 보내지 않습니다(반올림한 위치는 켜 둔 동안에만 Open-Meteo로 갑니다). 그러면 온도는 "--", 날씨 아이콘은 흐리게 보이고 밤은 18시~7시로 판단합니다</td>
-</tr>
 <tr>
 <td>데모 모드</td>
 <td>쉬운 설정에 있는 것과 같은 스위치입니다. GPS 없이 가상 주행을 보여 줍니다. 켜져 있는 동안 화면에 흐린 "DEMO" 글자가 보입니다. <strong>크루즈</strong> 버튼은 지금 속도를 유지하고, <strong>+5 / −5</strong>는 5의 배수로 올리고 내립니다</td>
@@ -418,6 +418,10 @@ p>em:only-child{display:block;text-align:center;color:var(--sub);font-size:.9rem
 <tr>
 <td>화면이 카메라 구멍에 가린다</td>
 <td>조정하기에서 <strong>카메라 구멍 피하기</strong>를 켭니다</td>
+</tr>
+<tr>
+<td>속도가 "- -"로 나온다</td>
+<td>폰이 7초 넘게 GPS를 못 받았거나(터널, 지하 주차장, 다리 밑), 다른 앱이나 전화에서 방금 돌아온 때입니다. 첫 GPS가 잡히면 숫자가 돌아오고 보통 1초 안입니다. GPS가 짧게 끊기면 7초까지는 센서 추정값을 먼저 보여 줍니다(<strong>GPS 끊기면 속도 숫자 표시</strong> 참고)</td>
 </tr>
 <tr>
 <td>속도가 0이거나 GPS 표시가 안 잡힌다</td>
