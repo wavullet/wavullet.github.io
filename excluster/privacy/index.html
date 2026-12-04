@@ -28,6 +28,13 @@ p>em:only-child{display:block;text-align:center;color:var(--sub);font-size:.9rem
 <p><strong>ExCluster</strong> shows speed, a virtual RPM, trips, clock and a few gauges on a phone used as an instrument cluster. It has no
 account, no advertising and no analytics, and it does not share data with anyone. Everything below stays on the phone unless
 the table says otherwise.</p>
+<h2>Location permission</h2>
+<ul>
+<li><strong>Which permission:</strong> the app uses precise location (<code>ACCESS_FINE_LOCATION</code>); as Android requires, approximate location (<code>ACCESS_COARSE_LOCATION</code>) is requested with it. It does not request background location (<code>ACCESS_BACKGROUND_LOCATION</code>).</li>
+<li><strong>Why precise location:</strong> the app's core feature is a GPS speedometer. Speed and trip distance are computed every second from the GPS satellite signal, and to work as an instrument cluster the speed must be right to within 1–2 km/h. Approximate location blurs the position over a wide area and gives no speed; the location button gives the position only once, so neither can measure continuously through a drive.</li>
+<li><strong>When it is used:</strong> only while the cluster is visible on the phone's screen. When the app leaves the screen (home button, another app, a phone call, the screen turned off), it stops receiving location at once and starts again when you return; drive-route recording and the debug log pause too. There is no foreground service to receive location off screen.</li>
+<li><strong>Android Auto:</strong> when "Android Auto" is switched on in the settings, the app on the car screen may ask for the location permission together with the car data permissions. The car's location signal is not used for anything the app shows; only in the hidden debug mode may its speed, direction and accuracy be recorded, never the coordinates (table below).</li>
+</ul>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -39,7 +46,7 @@ the table says otherwise.</p>
 </thead>
 <tbody>
 <tr>
-<td>Precise location (GPS)</td>
+<td>Precise location (GPS), only while the app is on screen</td>
 <td>Speed, trip distance, GPS state; the current position's weather</td>
 <td>Only for the weather request: latitude and longitude rounded to 3 decimals (about 100 m) go to Open-Meteo (open-meteo.com); nothing is sent when "Weather" is switched off in the detailed settings</td>
 <td>Not stored, except by the optional "Record drive routes" and the hidden debug log (below)</td>
@@ -63,7 +70,7 @@ the table says otherwise.</p>
 <td>Not stored (only in the optional debug log)</td>
 </tr>
 <tr>
-<td>Car data through Android Auto, only while the "Android Auto" switch in the settings is on (off by default; the car data permissions are asked when you turn it on) (speed, displayed speed, battery level and range, odometer, car model, charging state, tolls card state, car sensors)</td>
+<td>Car data through Android Auto, only while the "Android Auto" switch in the settings is on (off by default; the car data permissions are asked when you turn it on) (speed, displayed speed, battery level and range, odometer, car model, charging state, tolls card state, car sensors; in the hidden debug mode also the speed, direction and accuracy of the car's location signal)</td>
 <td>Shown on the car screen so you can see what the car provides, and on the phone's gauge (odometer, battery level, range)</td>
 <td>No</td>
 <td>Written to a local file <code>carprobe.csv</code> on the phone (capped at 8 MB) while the car app runs; it contains no coordinates. The last odometer, battery level and range are kept in the app's settings on the phone; the car speed is used as a back-up when GPS is lost</td>
@@ -115,7 +122,7 @@ the table says otherwise.</p>
 <li>Children: the app is not directed at children.</li>
 <li>Contact: wavullet@gmail.com</li>
 </ul>
-<p>Effective date: 2026-12-01</p>
+<p>Effective date: 2026-12-04</p>
 <footer>wavullet</footer>
 </main>
 </body>

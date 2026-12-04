@@ -26,6 +26,13 @@ p>em:only-child{display:block;text-align:center;color:var(--sub);font-size:.9rem
 <nav><a href="../../">wavullet</a><a href="../">ExCluster</a><a href="../privacy/">English</a><a href="../guide-ko/">사용 설명서</a></nav>
 <h1>ExCluster 개인정보처리방침 (안드로이드 앱)</h1>
 <p><strong>ExCluster</strong>는 폰을 계기판처럼 써서 속도, 가상 RPM, 트립, 시계, 몇 가지 게이지를 보여 줍니다. 계정도 광고도 분석 도구도 없고, 데이터를 누구와도 공유하지 않습니다. 아래 표에서 따로 말한 경우를 빼면 모든 것은 폰 안에만 있습니다.</p>
+<h2>위치 권한</h2>
+<ul>
+<li><strong>어떤 권한:</strong> 정밀 위치(<code>ACCESS_FINE_LOCATION</code>)를 씁니다. 안드로이드 규칙에 따라 대략 위치(<code>ACCESS_COARSE_LOCATION</code>)도 함께 요청합니다. 백그라운드 위치(<code>ACCESS_BACKGROUND_LOCATION</code>)는 요청하지 않습니다.</li>
+<li><strong>왜 정밀 위치가 필요한가:</strong> 이 앱의 핵심 기능은 GPS 속도계입니다. 속도와 트립 거리를 GPS 위성 신호에서 1초마다 계산하고, 계기판으로 쓰려면 속도 오차가 시속 1~2 km 안이어야 합니다. 대략 위치는 위치를 넓게 흐리고 속도를 주지 않으며, 위치 버튼은 위치를 한 번만 주므로 주행 내내 이어지는 측정에 쓸 수 없습니다.</li>
+<li><strong>언제 쓰나:</strong> 계기판이 폰 화면에 보이는 동안에만 씁니다. 홈 버튼, 다른 앱, 전화, 화면 끄기로 앱이 화면에서 벗어나면 바로 위치 수신을 멈추고, 돌아오면 다시 시작합니다. 그동안에는 주행 경로 기록과 디버그 로그도 멈춥니다. 화면 밖에서 위치를 받기 위한 포그라운드 서비스는 없습니다.</li>
+<li><strong>안드로이드 오토:</strong> 설정의 "안드로이드 오토"를 켜면 차 화면의 앱이 차량 데이터 권한과 함께 위치 권한을 요청할 수 있습니다. 차가 주는 위치 신호는 앱 화면에 쓰지 않으며, 숨은 디버그 모드에서만 그 속도·방향·정확도를 기록할 수 있고 좌표는 기록하지 않습니다(아래 표).</li>
+</ul>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -37,7 +44,7 @@ p>em:only-child{display:block;text-align:center;color:var(--sub);font-size:.9rem
 </thead>
 <tbody>
 <tr>
-<td>정밀 위치(GPS)</td>
+<td>정밀 위치(GPS), 앱이 화면에 보이는 동안에만</td>
 <td>속도, 트립 거리, GPS 상태, 현재 위치의 날씨</td>
 <td>날씨 요청에만 쓰입니다. 소수점 3자리(약 100 m)로 반올림한 위도·경도가 Open-Meteo(open-meteo.com)로 갑니다. 상세 설정의 "날씨"를 끄면 보내지 않습니다</td>
 <td>저장하지 않습니다. 선택 기능인 "주행 경로 기록"과 숨은 "디버그 로그"는 아래를 보세요</td>
@@ -61,7 +68,7 @@ p>em:only-child{display:block;text-align:center;color:var(--sub);font-size:.9rem
 <td>저장하지 않습니다(선택 기능인 디버그 로그에만 기록)</td>
 </tr>
 <tr>
-<td>안드로이드 오토로 받는 차량 데이터 — 설정의 "안드로이드 오토" 스위치를 켠 동안에만(기본 꺼짐, 차량 데이터 권한은 켤 때 요청)(속도, 표시 속도, 배터리 잔량과 주행 가능 거리, 주행거리계, 차종, 충전 상태, 톨 카드 상태, 차량 센서)</td>
+<td>안드로이드 오토로 받는 차량 데이터 — 설정의 "안드로이드 오토" 스위치를 켠 동안에만(기본 꺼짐, 차량 데이터 권한은 켤 때 요청)(속도, 표시 속도, 배터리 잔량과 주행 가능 거리, 주행거리계, 차종, 충전 상태, 톨 카드 상태, 차량 센서, 숨은 디버그 모드에서는 차 위치 신호의 속도·방향·정확도)</td>
 <td>차 화면에서 차가 어떤 값을 주는지 보여 주고, 폰 계기판에 주행거리계·배터리·주행 가능 거리를 표시하기 위해서</td>
 <td>아니요</td>
 <td>차량용 앱이 실행되는 동안 폰의 로컬 파일 <code>carprobe.csv</code>에 기록합니다(최대 8 MB, 좌표는 들어 있지 않습니다). 마지막 주행거리계·배터리·주행 가능 거리는 폰의 앱 설정에 저장하고, 차 속도는 GPS가 끊겼을 때 보조값으로 씁니다</td>
@@ -112,7 +119,7 @@ p>em:only-child{display:block;text-align:center;color:var(--sub);font-size:.9rem
 <li>어린이: 이 앱은 어린이를 대상으로 하지 않습니다.</li>
 <li>문의: wavullet@gmail.com</li>
 </ul>
-<p>시행일: 2026-12-01</p>
+<p>시행일: 2026-12-04</p>
 <footer>wavullet</footer>
 </main>
 </body>
