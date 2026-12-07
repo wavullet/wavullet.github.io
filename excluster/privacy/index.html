@@ -33,7 +33,7 @@ the table says otherwise.</p>
 <li><strong>Which permission:</strong> the app uses precise location (<code>ACCESS_FINE_LOCATION</code>); as Android requires, approximate location (<code>ACCESS_COARSE_LOCATION</code>) is requested with it. It does not request background location (<code>ACCESS_BACKGROUND_LOCATION</code>).</li>
 <li><strong>Why precise location:</strong> the app's core feature is a GPS speedometer. Speed and trip distance are computed every second from the GPS satellite signal, and to work as an instrument cluster the speed must be right to within 1–2 km/h. Approximate location blurs the position over a wide area and gives no speed; the location button gives the position only once, so neither can measure continuously through a drive.</li>
 <li><strong>When it is used:</strong> only while the cluster is visible on the phone's screen. When the app leaves the screen (home button, another app, a phone call, the screen turned off), it stops receiving location at once and starts again when you return; drive-route recording and the debug log pause too. There is no foreground service to receive location off screen.</li>
-<li><strong>Android Auto:</strong> when "Android Auto" is switched on in the settings, the app on the car screen may ask for the location permission together with the car data permissions. The car's location signal is not used for anything the app shows; only in the hidden debug mode may its speed, direction and accuracy be recorded, never the coordinates (table below).</li>
+<li><strong>Android Auto:</strong> when "Android Auto" is switched on in the settings, the app on the car screen asks only for the car data permissions. It does not ask for the location permission and does not receive the car's location signal (table below).</li>
 </ul>
 <div class="table-wrap"><table>
 <thead>
@@ -70,10 +70,10 @@ the table says otherwise.</p>
 <td>Not stored (only in the optional debug log)</td>
 </tr>
 <tr>
-<td>Car data through Android Auto, only while the "Android Auto" switch in the settings is on (off by default; the car data permissions are asked when you turn it on) (speed, displayed speed, battery level and range, odometer, car model, charging state, tolls card state, car sensors; in the hidden debug mode also the speed, direction and accuracy of the car's location signal)</td>
+<td>Car data through Android Auto, only while the "Android Auto" switch in the settings is on (off by default; the car data permissions are asked when you turn it on) (speed, displayed speed, battery level and range, odometer, car model, charging state, tolls card state, car sensors; not the car's location)</td>
 <td>Shown on the car screen so you can see what the car provides, and on the phone's gauge (odometer, battery level, range)</td>
 <td>No</td>
-<td>Written to a local file <code>carprobe.csv</code> on the phone (capped at 8 MB) while the car app runs; it contains no coordinates. The last odometer, battery level and range are kept in the app's settings on the phone; the car speed is used as a back-up when GPS is lost</td>
+<td>Only while the hidden debug mode is on, the values from the car and when the car app starts and stops are written to a local file <code>carprobe.csv</code> on the phone; without the debug mode this file is never made (about 8 MB at most; beyond that the older half is deleted); it contains no coordinates. The last odometer, battery level and range are kept in the app's settings on the phone; the car speed is used as a back-up when GPS is lost</td>
 </tr>
 <tr>
 <td>"My sound" (optional): an audio file you pick yourself</td>
@@ -88,8 +88,8 @@ the table says otherwise.</p>
 <td>No</td>
 </tr>
 <tr>
-<td>"Copy test info" (a button in the settings, for people who test the app)</td>
-<td>Copies the app version, the phone's make, model and Android version, the theme / orientation / HUD setting as plain text, so a tester can paste it into a feedback form</td>
+<td>"Copy debug info" (a button in the settings, for reporting a problem)</td>
+<td>Copies the app version, the phone's make, model and Android version, the theme / orientation / HUD setting as plain text, so you can paste it into an email to us when the app goes wrong</td>
 <td>No. It is copied to the phone's clipboard only when you press the button; the app never sends or stores it. It contains no location, device ID, account or name; any app that can read the clipboard (the system shows a notice on newer Android versions) can see it until you copy something else</td>
 <td>No</td>
 </tr>
@@ -122,7 +122,7 @@ the table says otherwise.</p>
 <li>Children: the app is not directed at children.</li>
 <li>Contact: wavullet@gmail.com</li>
 </ul>
-<p>Effective date: 2026-12-04</p>
+<p>Effective date: 2026-12-08</p>
 <footer>wavullet</footer>
 </main>
 </body>
