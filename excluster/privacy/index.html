@@ -108,7 +108,7 @@ the table says otherwise.</p>
 </table></div>
 <ul>
 <li>Recorded drive routes, debug logs and the "My sound" clip are excluded from Android backups and device transfers.</li>
-<li>From 1.38 the app does not support Android Auto and reads no car data. A car-data file (<code>carprobe.csv</code>, no coordinates) that an earlier version may have left on the phone is no longer written; you can export or delete it on the debug log screen, deleting the app removes it, and it is excluded from backups too.</li>
+<li>From 1.38 the app does not support Android Auto and reads no car data. A car-data file (<code>carprobe.csv</code>, no coordinates) that an earlier version left on the phone is deleted automatically the first time you open the app after updating to 1.38.</li>
 <li>You can turn location off in the phone's settings at any time; the app then cannot show speed. Delete the app (or its data)
   to remove everything it stored; the route list and the debug log screen can also delete trips and sessions.</li>
 <li>Weather: the request contains only the rounded coordinates, no identifier. Open-Meteo's own policy applies to it: Open-Meteo states that it keeps server request logs, which may contain coordinates and IP addresses, for 90 days (troubleshooting and misuse prevention) and does not share them with third parties (open-meteo.com/en/terms). Switching "Weather" off in the detailed settings stops the request.</li>
