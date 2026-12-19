@@ -33,7 +33,6 @@ the table says otherwise.</p>
 <li><strong>Which permission:</strong> the app uses precise location (<code>ACCESS_FINE_LOCATION</code>); as Android requires, approximate location (<code>ACCESS_COARSE_LOCATION</code>) is requested with it. It does not request background location (<code>ACCESS_BACKGROUND_LOCATION</code>).</li>
 <li><strong>Why precise location:</strong> the app's core feature is a GPS speedometer. Speed and trip distance are computed every second from the GPS satellite signal, and to work as an instrument cluster the speed must be right to within 1–2 km/h. Approximate location blurs the position over a wide area and gives no speed; the location button gives the position only once, so neither can measure continuously through a drive.</li>
 <li><strong>When it is used:</strong> only while the cluster is visible on the phone's screen. When the app leaves the screen (home button, another app, a phone call, the screen turned off), it stops receiving location at once and starts again when you return; drive-route recording and the debug log pause too. There is no foreground service to receive location off screen.</li>
-<li><strong>Android Auto:</strong> when "Android Auto" is switched on in the settings, the app on the car screen asks only for the car data permissions. It does not ask for the location permission and does not receive the car's location signal (table below).</li>
 </ul>
 <div class="table-wrap"><table>
 <thead>
@@ -68,12 +67,6 @@ the table says otherwise.</p>
 <td>Battery gauge, debug log</td>
 <td>No</td>
 <td>Not stored (only in the optional debug log)</td>
-</tr>
-<tr>
-<td>Car data through Android Auto, only while the "Android Auto" switch in the settings is on (off by default; the car data permissions are asked when you turn it on) (speed, displayed speed, battery level and range, odometer, car model, charging state, tolls card state, car sensors; not the car's location)</td>
-<td>Shown on the car screen so you can see what the car provides, and on the phone's gauge (odometer, battery level, range)</td>
-<td>No</td>
-<td>Only while the hidden debug mode is on, the values from the car and when the car app starts and stops are written to a local file <code>carprobe.csv</code> on the phone; without the debug mode this file is never made (about 8 MB at most; beyond that the older half is deleted); it contains no coordinates. The last odometer, battery level and range are kept in the app's settings on the phone; the car speed is used as a back-up when GPS is lost</td>
 </tr>
 <tr>
 <td>"My sound" (optional): an audio file you pick yourself</td>
@@ -114,7 +107,8 @@ the table says otherwise.</p>
 </tbody>
 </table></div>
 <ul>
-<li>Recorded drive routes, debug logs, the car-data file and the "My sound" clip are excluded from Android backups and device transfers.</li>
+<li>Recorded drive routes, debug logs and the "My sound" clip are excluded from Android backups and device transfers.</li>
+<li>From 1.38 the app does not support Android Auto and reads no car data. A car-data file (<code>carprobe.csv</code>, no coordinates) that an earlier version may have left on the phone is no longer written; you can export or delete it on the debug log screen, deleting the app removes it, and it is excluded from backups too.</li>
 <li>You can turn location off in the phone's settings at any time; the app then cannot show speed. Delete the app (or its data)
   to remove everything it stored; the route list and the debug log screen can also delete trips and sessions.</li>
 <li>Weather: the request contains only the rounded coordinates, no identifier. Open-Meteo's own policy applies to it: Open-Meteo states that it keeps server request logs, which may contain coordinates and IP addresses, for 90 days (troubleshooting and misuse prevention) and does not share them with third parties (open-meteo.com/en/terms). Switching "Weather" off in the detailed settings stops the request.</li>
@@ -122,7 +116,7 @@ the table says otherwise.</p>
 <li>Children: the app is not directed at children.</li>
 <li>Contact: wavullet@gmail.com</li>
 </ul>
-<p>Effective date: 2026-12-08</p>
+<p>Effective date: 2026-12-19</p>
 <footer>wavullet</footer>
 </main>
 </body>
